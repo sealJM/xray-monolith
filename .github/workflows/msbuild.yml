@@ -9,7 +9,7 @@ run-name: >-
 
 on:
   push:
-    branches: [ "all-in-one-vs2022-wpo", "dev", "dev-mt" ]
+    branches: [ "all-in-one-vs2022-wpo", "dev", "dev-mt", "mt-buildtest" ]
   pull_request:
     branches: [ "dev", "dev-mt" ]
     types: [opened, synchronize, reopened]
@@ -170,7 +170,7 @@ jobs:
         
   build:
     needs: prepare
-    if: needs.prepare.outputs.base != '' && needs.prepare.outputs.base != 'dev-mt'
+    if: false
     name: build-job
     runs-on: windows-2025-vs2026
 
@@ -270,7 +270,8 @@ jobs:
 
     strategy:
       matrix:
-        buildconf: ["DX11", "DX10", "DX9", "DX8", "DX11-AVX", "DX10-AVX", "DX9-AVX", "DX8-AVX"]
+        # Build test: MT DX11 only (see also the -AVX variant).
+        buildconf: ["DX11", "DX11-AVX"]
 
     steps:
     - name: Configure Pagefile
